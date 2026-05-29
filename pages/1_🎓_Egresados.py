@@ -227,7 +227,7 @@ if 'master_df' in st.session_state:
     # Filtro: Nombre del programa
     program_col = 'Nombre del programa'
     if program_col in original_df.columns:
-        available_programs = sorted(original_df[program_col].unique())
+        available_programs = sorted(original_df[program_col].fillna("No especificado").unique())
         selected_program = st.sidebar.multiselect("Nombre del programa", available_programs, placeholder="Todos")
         if selected_program:
             filtered_df = filtered_df[filtered_df[program_col].isin(selected_program)]
@@ -263,8 +263,8 @@ if 'master_df' in st.session_state:
                 text_auto=True, color_discrete_sequence=colors
                 )
                 formalizar_grafico(fig_gender, "Distribución por Género")
-            fig_gender.update_layout(showlegend=False)
-            st.plotly_chart(fig_gender, width='stretch',theme="streamlit" )
+                fig_gender.update_layout(showlegend=False)
+                st.plotly_chart(fig_gender, width='stretch',theme="streamlit" )
 
         with col2:
             if 'Estrato social' in filtered_df.columns:

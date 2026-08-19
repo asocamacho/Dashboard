@@ -24,6 +24,9 @@ credentials:
     vicerectoriacademica:
       email: vicerectoriacademica@admon.uniajc.edu.co
       name: vicerectoria academica
+    proyeccionsocial:
+      email: proyeccionsocial@admon.uniajc.edu.co
+      name: Proyección Social
 cookie:
   name: conecta_unicamacho
   key:  conecta_unicamacho

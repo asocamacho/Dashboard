@@ -15,7 +15,7 @@ credentials:
     egresados:
       email: egresado@admon.uniajc.edu.co
       name: egresados
-    intvitadoegresado:
+    invitadoegresado:
       email: invitadoegresado@gmail.com
       name: Invitado Egresado
     rectoria: 

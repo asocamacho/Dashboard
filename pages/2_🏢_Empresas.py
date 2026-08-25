@@ -105,7 +105,7 @@ def formalizar_grafico(fig, titulo, n_valid=None, n_total=None):
 
     return fig
 
-#@st.cache_data
+@st.cache_data(ttl="1d")
 def fetch_quintadb_data_companies():
     """Obtiene todos los registros de QuintaDB con paginación optimizada."""
     all_records = []
@@ -162,6 +162,11 @@ def fetch_quintadb_data_companies():
 
 
 df_companies = fetch_quintadb_data_companies()
+
+if st.session_state.get("username") in ["admin", "vgonzalezv"]:
+    if st.sidebar.button("🔄 Actualizar datos"):
+        st.cache_data.clear()
+        st.rerun()
 
 # --- LÓGICA DEL DASHBOARD DE EMPRESAS (CON CONTEO DE DATOS N) ---
 

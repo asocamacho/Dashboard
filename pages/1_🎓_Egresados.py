@@ -102,7 +102,7 @@ def formalizar_grafico(fig, titulo, n_valid=None, n_total=None):
 
     return fig
 
-#@st.cache_data
+@st.cache_data(ttl="1d")
 def fetch_quintadb_data():
     """Obtiene todos los registros de QuintaDB con paginación optimizada."""
     all_records = []
@@ -157,11 +157,12 @@ def fetch_quintadb_data():
     
     return df
 
-#if st.sidebar.button("🔄 Actualizar datos"):
-    #st.cache_data.clear()
-    #if 'master_df' in st.session_state:
-        #del st.session_state['master_df']
-    #st.rerun()
+if st.session_state.get("username") in ["admin", "vgonzalezv"]:
+    if st.sidebar.button("🔄 Actualizar datos"):
+        st.cache_data.clear()
+        if 'master_df' in st.session_state:
+            del st.session_state['master_df']
+        st.rerun()
 
 # --- UI SETUP ---
 st.set_page_config(page_title="Conecta Unicamacho", layout="wide")
